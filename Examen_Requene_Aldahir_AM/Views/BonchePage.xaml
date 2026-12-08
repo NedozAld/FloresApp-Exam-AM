@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                       x:Class="Examen_Requene_Aldahir_AM.Views.BonchePage"
+                       Title="Bonche">
+
+             <ContentPage.ToolbarItems>
+                 <ToolbarItem Text="Volver" Clicked="OnVolverClicked" />
+             </ContentPage.ToolbarItems>
+
+             <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+
+            <Label x:Name="LblCaja" FontAttributes="Bold" />
+
+            <Label Text="Variedad" />
+            <Picker x:Name="PkVariedad" Title="Seleccione la variedad"
+                    ItemDisplayBinding="{Binding Nombre}"
+                    SelectedIndexChanged="OnVariedadCambiada" />
+            <Label x:Name="LblRango" FontSize="12" TextColor="Gray" />
+
+            <Label Text="Bloque" />
+            <Entry x:Name="TxtBloque" Placeholder="Ej: B-12" />
+
+            <Label Text="Cosechador" />
+            <Entry x:Name="TxtCosechador" Placeholder="Nombre de quien cosechó" />
+
+            <Label Text="Longitud (cm)" />
+            <Entry x:Name="TxtLongitud" Keyboard="Numeric" Placeholder="Ej: 60"
+                   TextChanged="OnLongitudCambiada" />
+            <Label x:Name="LblValidacionLongitud" FontSize="12" TextColor="Red" />
+
+            <Label x:Name="LblTallos" FontSize="16" FontAttributes="Bold" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Rechazado" VerticalOptions="Center" />
+                <Switch x:Name="SwRechazado" Toggled="OnRechazadoCambiado" />
+            </HorizontalStackLayout>
+
+            <VerticalStackLayout x:Name="PanelCausa" IsVisible="False">
+                <Label Text="Causa de rechazo" />
+                <Picker x:Name="PkCausa" Title="Seleccione la causa" />
+            </VerticalStackLayout>
+
+            <Button x:Name="BtnGuardar" Text="Guardar bonche" Clicked="OnGuardarClicked" Margin="0,10,0,0" />
+            <Button x:Name="BtnEliminar" Text="Eliminar bonche" BackgroundColor="Firebrick"
+                    TextColor="White" Clicked="OnEliminarClicked" IsVisible="False" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="clr-namespace:Examen_Requene_Aldahir_AM.Models"
+             x:Class="Examen_Requene_Aldahir_AM.Views.CajaDetallePage"
+             Title="Caja">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Volver" Clicked="OnVolverClicked" />
+        <ToolbarItem x:Name="TbEliminar" Text="Eliminar" Clicked="OnEliminarCajaClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="12" RowSpacing="8">
+
+        <!-- 1. Datos de la caja (maestro) -->
+        <VerticalStackLayout Spacing="6">
+            <Label x:Name="LblEstado" FontAttributes="Bold" FontSize="16" />
+            <Entry x:Name="TxtCliente" Placeholder="Cliente" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Picker x:Name="PkTipo" Title="Tipo de caja" />
+                <Entry Grid.Column="1" x:Name="TxtCodigo" Placeholder="Código de etiqueta" />
+            </Grid>
+            <Label x:Name="LblMotivo" FontSize="12" TextColor="DarkOrange" IsVisible="False" />
+            <Button x:Name="BtnGuardar" Text="Guardar caja" Clicked="OnGuardarClicked" />
+        </VerticalStackLayout>
+
+        <!-- 2. Resumen en tiempo real -->
+        <Border Grid.Row="1" Padding="10" BackgroundColor="#E8F5E9" StrokeShape="RoundRectangle 8">
+            <Grid ColumnDefinitions="*,*,*">
+                <VerticalStackLayout HorizontalOptions="Center">
+                    <Label Text="Bonches" FontSize="12" TextColor="Black" HorizontalOptions="Center" />
+                    <Label x:Name="LblBonches" FontSize="22" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                    <Label Text="Tallos" FontSize="12" TextColor="Black" HorizontalOptions="Center" />
+                    <Label x:Name="LblTallos" FontSize="22" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                    <Label Text="Variedades" FontSize="12" TextColor="Black" HorizontalOptions="Center" />
+                    <Label x:Name="LblNumVariedades" FontSize="22" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <VerticalStackLayout Grid.Row="2">
+            <Label x:Name="LblVariedades" FontSize="12" />
+            <Label x:Name="LblRechazados" FontSize="12" TextColor="Red" />
+        </VerticalStackLayout>
+
+        <!-- 3. Lista de bonches (detalle) -->
+        <CollectionView Grid.Row="3" x:Name="ListaBonches"
+                        SelectionMode="Single"
+                        SelectionChanged="OnBoncheSeleccionado">
+            <CollectionView.EmptyView>
+                <Label Text="La caja no tiene bonches." HorizontalOptions="Center" Margin="20" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:Bonche">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Eliminar" BackgroundColor="Firebrick"
+                                           Invoked="OnEliminarBoncheSwipe" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Border Padding="10" Margin="0,4" StrokeShape="RoundRectangle 6">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Titulo}" FontAttributes="Bold" />
+                                <Label Text="{Binding Subtitulo}" FontSize="12" />
+                                <Label Text="{Binding EstadoTexto}" FontSize="12"
+                                       TextColor="{Binding EstadoColor}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- 4. Acciones -->
+        <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Button x:Name="BtnAgregar" Text="+ Bonche" Clicked="OnAgregarBoncheClicked" />
+            <Button x:Name="BtnCerrar" Grid.Column="1" Text="Cerrar caja"
+                    BackgroundColor="DarkGreen" TextColor="White" Clicked="OnCerrarClicked" />
+            <Button x:Name="BtnReabrir" Grid.Column="1" Text="Reabrir caja"
+                    BackgroundColor="DarkOrange" TextColor="White" Clicked="OnReabrirClicked"
+                    IsVisible="False" />
+        </Grid>
+    </Grid>
+</ContentPage>
